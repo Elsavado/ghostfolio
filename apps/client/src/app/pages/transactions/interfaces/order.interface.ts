@@ -1,4 +1,4 @@
-import { Currency, DataSource } from '.prisma/client';
+import { Currency, DataSource } from '@prisma/client';
 
 export interface Order {
   accountId: string;
