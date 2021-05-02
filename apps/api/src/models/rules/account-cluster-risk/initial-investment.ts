@@ -1,12 +1,12 @@
 import { PortfolioPosition } from '@ghostfolio/api/app/portfolio/interfaces/portfolio-position.interface';
-import { ExchangeRateDataService } from '@ghostfolio/api/services/exchange-rate-data.service';
+import { ExchangeRateDataService } from 'apps/api/src/services/exchange-rate-data.service';
 
 import { Rule } from '../../rule';
 
-export class PlatformClusterRiskCurrentInvestment extends Rule {
+export class AccountClusterRiskInitialInvestment extends Rule {
   public constructor(public exchangeRateDataService: ExchangeRateDataService) {
     super(exchangeRateDataService, {
-      name: 'Current Investment'
+      name: 'Initial Investment'
     });
   }
 
@@ -18,7 +18,7 @@ export class PlatformClusterRiskCurrentInvestment extends Rule {
     }
   ) {
     const ruleSettings =
-      aRuleSettingsMap[PlatformClusterRiskCurrentInvestment.name];
+      aRuleSettingsMap[AccountClusterRiskInitialInvestment.name];
 
     const platforms: {
       [symbol: string]: Pick<PortfolioPosition, 'name'> & {
@@ -27,15 +27,13 @@ export class PlatformClusterRiskCurrentInvestment extends Rule {
     } = {};
 
     Object.values(aPositions).forEach((position) => {
-      for (const [platform, { current }] of Object.entries(
-        position.platforms
-      )) {
-        if (platforms[platform]?.investment) {
-          platforms[platform].investment += current;
+      for (const [account, { original }] of Object.entries(position.accounts)) {
+        if (platforms[account]?.investment) {
+          platforms[account].investment += original;
         } else {
-          platforms[platform] = {
-            investment: current,
-            name: platform
+          platforms[account] = {
+            investment: original,
+            name: account
           };
         }
       }
@@ -64,7 +62,7 @@ export class PlatformClusterRiskCurrentInvestment extends Rule {
       return {
         evaluation: `Over ${
           ruleSettings.threshold * 100
-        }% of your current investment is at ${maxItem.name} (${(
+        }% of your initial investment is at ${maxItem.name} (${(
           maxInvestmentRatio * 100
         ).toPrecision(3)}%)`,
         value: false
@@ -72,7 +70,7 @@ export class PlatformClusterRiskCurrentInvestment extends Rule {
     }
 
     return {
-      evaluation: `The major part of your current investment is at ${
+      evaluation: `The major part of your initial investment is at ${
         maxItem.name
       } (${(maxInvestmentRatio * 100).toPrecision(3)}%) and does not exceed ${
         ruleSettings.threshold * 100
