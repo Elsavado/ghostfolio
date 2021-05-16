@@ -21,7 +21,7 @@
       "tags": [],
       "implicitDependencies": ["client"]
     },
-    "helper": { "tags": [] }
+    "common": { "tags": [] }
   }
 }
 
