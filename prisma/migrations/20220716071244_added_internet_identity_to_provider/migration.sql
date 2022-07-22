@@ -1,0 +1,3 @@
+-- AlterEnum
+ALTER TYPE "Provider" ADD VALUE 'INTERNET_IDENTITY';
+
