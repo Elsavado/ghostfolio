@@ -21,5 +21,12 @@ export class DeltaPageComponent {
   public product2 = products.find(({ key }) => {
     return key === 'delta';
   });
+
+  public routerLinkAbout = ['/' + $localize`about`];
+  public routerLinkFeatures = ['/' + $localize`features`];
+  public routerLinkResourcesPersonalFinanceTools = [
+    '/' + $localize`resources`,
+    'personal-finance-tools'
+  ];
 }
 
