@@ -1,11 +1,11 @@
 import { Activity } from '@ghostfolio/api/app/order/interfaces/activities.interface';
 import { CurrentRateService } from '@ghostfolio/api/app/portfolio/current-rate.service';
+import { CurrentRateServiceMock } from '@ghostfolio/api/app/portfolio/current-rate.service.mock';
 import { ExchangeRateDataService } from '@ghostfolio/api/services/exchange-rate-data/exchange-rate-data.service';
 import { parseDate } from '@ghostfolio/common/helper';
 
 import { Big } from 'big.js';
 
-import { CurrentRateServiceMock } from './current-rate.service.mock';
 import { PortfolioCalculator } from './portfolio-calculator';
 
 jest.mock('@ghostfolio/api/app/portfolio/current-rate.service', () => {
@@ -33,36 +33,36 @@ describe('PortfolioCalculator', () => {
   });
 
   describe('get current positions', () => {
-    it.only('with NOVN.SW buy and sell partially', async () => {
+    it.only('with BALN.SW buy and sell', async () => {
       const portfolioCalculator = new PortfolioCalculator({
         currentRateService,
         exchangeRateDataService,
         activities: <Activity[]>[
           {
-            date: new Date('2022-03-07'),
-            fee: 1.3,
+            date: new Date('2021-11-22'),
+            fee: 1.55,
             quantity: 2,
             SymbolProfile: {
               currency: 'CHF',
               dataSource: 'YAHOO',
-              name: 'Novartis AG',
-              symbol: 'NOVN.SW'
+              name: 'Bâloise Holding AG',
+              symbol: 'BALN.SW'
             },
             type: 'BUY',
-            unitPrice: 75.8
+            unitPrice: 142.9
           },
           {
-            date: new Date('2022-04-08'),
-            fee: 2.95,
-            quantity: 1,
+            date: new Date('2021-11-30'),
+            fee: 1.65,
+            quantity: 2,
             SymbolProfile: {
               currency: 'CHF',
               dataSource: 'YAHOO',
-              name: 'Novartis AG',
-              symbol: 'NOVN.SW'
+              name: 'Bâloise Holding AG',
+              symbol: 'BALN.SW'
             },
             type: 'SELL',
-            unitPrice: 85.73
+            unitPrice: 136.6
           }
         ],
         currency: 'CHF'
@@ -70,14 +70,14 @@ describe('PortfolioCalculator', () => {
 
       const spy = jest
         .spyOn(Date, 'now')
-        .mockImplementation(() => parseDate('2022-04-11').getTime());
+        .mockImplementation(() => parseDate('2021-12-18').getTime());
 
       const chartData = await portfolioCalculator.getChartData({
-        start: parseDate('2022-03-07')
+        start: parseDate('2021-11-22')
       });
 
       const currentPositions = await portfolioCalculator.getCurrentPositions(
-        parseDate('2022-03-07')
+        parseDate('2021-11-22')
       );
 
       const investments = portfolioCalculator.getInvestments();
@@ -90,68 +90,66 @@ describe('PortfolioCalculator', () => {
       spy.mockRestore();
 
       expect(currentPositions).toEqual({
-        currentValueInBaseCurrency: new Big('87.8'),
+        currentValueInBaseCurrency: new Big('0'),
         errors: [],
-        grossPerformance: new Big('21.93'),
-        grossPerformancePercentage: new Big('0.15113417083448194384'),
+        grossPerformance: new Big('-12.6'),
+        grossPerformancePercentage: new Big('-0.0440867739678096571'),
         grossPerformancePercentageWithCurrencyEffect: new Big(
-          '0.15113417083448194384'
+          '-0.0440867739678096571'
         ),
-        grossPerformanceWithCurrencyEffect: new Big('21.93'),
+        grossPerformanceWithCurrencyEffect: new Big('-12.6'),
         hasErrors: false,
-        netPerformance: new Big('17.68'),
-        netPerformancePercentage: new Big('0.12184460284330327256'),
+        netPerformance: new Big('-15.8'),
+        netPerformancePercentage: new Big('-0.0552834149755073478'),
         netPerformancePercentageWithCurrencyEffect: new Big(
-          '0.12184460284330327256'
+          '-0.0552834149755073478'
         ),
-        netPerformanceWithCurrencyEffect: new Big('17.68'),
+        netPerformanceWithCurrencyEffect: new Big('-15.8'),
         positions: [
           {
-            averagePrice: new Big('75.80'),
+            averagePrice: new Big('0'),
             currency: 'CHF',
             dataSource: 'YAHOO',
             dividend: new Big('0'),
             dividendInBaseCurrency: new Big('0'),
-            fee: new Big('4.25'),
-            firstBuyDate: '2022-03-07',
-            grossPerformance: new Big('21.93'),
-            grossPerformancePercentage: new Big('0.15113417083448194384'),
+            fee: new Big('3.2'),
+            firstBuyDate: '2021-11-22',
+            grossPerformance: new Big('-12.6'),
+            grossPerformancePercentage: new Big('-0.0440867739678096571'),
             grossPerformancePercentageWithCurrencyEffect: new Big(
-              '0.15113417083448194384'
+              '-0.0440867739678096571'
             ),
-            grossPerformanceWithCurrencyEffect: new Big('21.93'),
-            investment: new Big('75.80'),
-            investmentWithCurrencyEffect: new Big('75.80'),
-            netPerformance: new Big('17.68'),
-            netPerformancePercentage: new Big('0.12184460284330327256'),
+            grossPerformanceWithCurrencyEffect: new Big('-12.6'),
+            investment: new Big('0'),
+            investmentWithCurrencyEffect: new Big('0'),
+            netPerformance: new Big('-15.8'),
+            netPerformancePercentage: new Big('-0.0552834149755073478'),
             netPerformancePercentageWithCurrencyEffect: new Big(
-              '0.12184460284330327256'
+              '-0.0552834149755073478'
             ),
-            netPerformanceWithCurrencyEffect: new Big('17.68'),
-            marketPrice: 87.8,
-            marketPriceInBaseCurrency: 87.8,
-            quantity: new Big('1'),
-            symbol: 'NOVN.SW',
-            timeWeightedInvestment: new Big('145.10285714285714285714'),
-            timeWeightedInvestmentWithCurrencyEffect: new Big(
-              '145.10285714285714285714'
-            ),
+            netPerformanceWithCurrencyEffect: new Big('-15.8'),
+            marketPrice: 148.9,
+            marketPriceInBaseCurrency: 148.9,
+            quantity: new Big('0'),
+            symbol: 'BALN.SW',
+            timeWeightedInvestment: new Big('285.8'),
+            timeWeightedInvestmentWithCurrencyEffect: new Big('285.8'),
             transactionCount: 2,
-            valueInBaseCurrency: new Big('87.8')
+            valueInBaseCurrency: new Big('0')
           }
         ],
-        totalInvestment: new Big('75.80'),
-        totalInvestmentWithCurrencyEffect: new Big('75.80')
+        totalInvestment: new Big('0'),
+        totalInvestmentWithCurrencyEffect: new Big('0')
       });
 
       expect(investments).toEqual([
-        { date: '2022-03-07', investment: new Big('151.6') },
-        { date: '2022-04-08', investment: new Big('75.8') }
+        { date: '2021-11-22', investment: new Big('285.8') },
+        { date: '2021-11-30', investment: new Big('0') }
       ]);
 
       expect(investmentsByMonth).toEqual([
-        { date: '2022-03-01', investment: 151.6 },
-        { date: '2022-04-01', investment: -75.8 }
+        { date: '2021-11-01', investment: 0 },
+        { date: '2021-12-01', investment: 0 }
       ]);
     });
   });
