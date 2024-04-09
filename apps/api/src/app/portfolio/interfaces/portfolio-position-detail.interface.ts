@@ -37,9 +37,3 @@ export interface PortfolioPositionDetail {
   value: number;
 }
 
-export interface HistoricalDataContainer {
-  isAllTimeHigh: boolean;
-  isAllTimeLow: boolean;
-  items: HistoricalDataItem[];
-}
-
