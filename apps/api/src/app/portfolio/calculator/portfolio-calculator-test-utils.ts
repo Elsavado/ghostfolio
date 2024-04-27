@@ -25,3 +25,7 @@ export const symbolProfileDummyData = {
   updatedAt: undefined
 };
 
+export const userDummyData = {
+  id: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+};
+
