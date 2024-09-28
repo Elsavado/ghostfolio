@@ -3,3 +3,5 @@ export interface CreateAssetProfileDialogParams {
   locale: string;
 }
 
+export type CreateAssetProfileDialogMode = 'auto' | 'currency' | 'manual';
+
