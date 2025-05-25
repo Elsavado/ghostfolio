@@ -1,3 +1,5 @@
+import { paths } from '@ghostfolio/common/paths';
+
 import { Component } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
@@ -8,5 +10,7 @@ import { RouterModule } from '@angular/router';
   selector: 'gf-hacktoberfest-2022-page',
   templateUrl: './hacktoberfest-2022-page.html'
 })
-export class Hacktoberfest2022PageComponent {}
+export class Hacktoberfest2022PageComponent {
+  public routerLinkBlog = ['/' + paths.blog];
+}
 
