@@ -13,6 +13,6 @@ import { RouterModule } from '@angular/router';
 export class Hacktoberfest2023PageComponent {
   public routerLinkAbout = ['/' + routes.about];
   public routerLinkBlog = ['/' + routes.blog];
-  public routerLinkOpenStartup = ['/' + publicRoutes.openStartup.path];
+  public routerLinkOpenStartup = publicRoutes.openStartup.routerLink;
 }
 
