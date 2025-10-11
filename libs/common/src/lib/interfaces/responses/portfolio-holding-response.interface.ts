@@ -10,6 +10,7 @@ import { Tag } from '@prisma/client';
 
 export interface PortfolioHoldingResponse {
   activities: Activity[];
+  activitiesCount: number;
   averagePrice: number;
   dataProviderInfo: DataProviderInfo;
   dividendInBaseCurrency: number;
@@ -34,7 +35,6 @@ export interface PortfolioHoldingResponse {
   quantity: number;
   SymbolProfile: EnhancedSymbolProfile;
   tags: Tag[];
-  transactionCount: number;
   value: number;
 }
 
