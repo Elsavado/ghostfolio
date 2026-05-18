@@ -6,3 +6,8 @@ export interface UserDetailDialogParams {
   userId: string;
 }
 
+export interface UserDetailDialogResult {
+  action: 'delete';
+  userId: string;
+}
+
