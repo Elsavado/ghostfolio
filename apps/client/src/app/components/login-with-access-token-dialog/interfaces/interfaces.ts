@@ -6,3 +6,7 @@ export interface LoginWithAccessTokenDialogParams {
   title: string;
 }
 
+export interface LoginWithAccessTokenDialogResult {
+  accessToken: string | null;
+}
+
