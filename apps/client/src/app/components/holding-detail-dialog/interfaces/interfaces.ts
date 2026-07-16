@@ -16,3 +16,7 @@ export interface HoldingDetailDialogParams {
   symbol: string;
 }
 
+export interface HoldingDetailDialogResult {
+  isNavigating?: boolean;
+}
+

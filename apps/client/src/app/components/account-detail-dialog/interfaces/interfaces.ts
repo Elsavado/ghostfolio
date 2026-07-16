@@ -5,3 +5,7 @@ export interface AccountDetailDialogParams {
   hasPermissionToCreateActivity: boolean;
 }
 
+export interface AccountDetailDialogResult {
+  isNavigating?: boolean;
+}
+
