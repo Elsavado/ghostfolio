@@ -7,3 +7,7 @@ export interface ImportActivitiesDialogParams {
   user: User;
 }
 
+export interface ImportActivitiesDialogResult {
+  withRefresh: boolean;
+}
+
