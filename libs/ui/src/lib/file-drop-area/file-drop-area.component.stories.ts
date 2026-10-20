@@ -48,9 +48,3 @@ export const Loading: Story = {
   }
 };
 
-export const WithGhostfolioAi: Story = {
-  args: {
-    fileFormats: FILE_FORMATS_WITH_GHOSTFOLIO_AI
-  }
-};
-
