@@ -4,5 +4,11 @@
   .mat-mdc-dialog-content {
     max-height: unset;
   }
+
+  .mat-mdc-dialog-title {
+    button[mat-icon-button] {
+      --mat-icon-button-icon-size: 1rem;
+    }
+  }
 }
 
