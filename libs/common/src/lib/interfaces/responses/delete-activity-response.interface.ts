@@ -1,0 +1,20 @@
+import type { Order } from '@ghostfolio/prisma/browser';
+
+export interface DeleteActivityResponse extends Pick<
+  Order,
+  | 'accountId'
+  | 'accountUserId'
+  | 'comment'
+  | 'createdAt'
+  | 'currency'
+  | 'date'
+  | 'fee'
+  | 'id'
+  | 'quantity'
+  | 'symbolProfileId'
+  | 'type'
+  | 'unitPrice'
+  | 'updatedAt'
+  | 'userId'
+> {}
+
