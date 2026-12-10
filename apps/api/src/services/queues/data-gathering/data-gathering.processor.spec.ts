@@ -1,3 +1,4 @@
+import { parseRequiredDate } from '@ghostfolio/api/helper/date.test-utils';
 import { DataGatheringItem } from '@ghostfolio/api/services/interfaces/interfaces';
 import { SymbolProfileService } from '@ghostfolio/api/services/symbol-profile/symbol-profile.service';
 import {
@@ -268,14 +269,4 @@ describe('DataGatheringProcessor', () => {
     );
   });
 });
-
-function parseRequiredDate(dateString: string): Date {
-  const date = parseDate(dateString);
-
-  if (!date) {
-    throw new Error(`Invalid date "${dateString}"`);
-  }
-
-  return date;
-}
 
