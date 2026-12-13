@@ -11,8 +11,7 @@
     }
   ],
   "compilerOptions": {
-    "module": "preserve",
-    "strictNullChecks": true
+    "module": "preserve"
   }
 }
 
